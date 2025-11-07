@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palacio de las joyas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header class="topbar mb-4">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="./assets/logoPalacio.jpg" alt="Palacio de las Joyas" width="50" class="me-2">
+        <div class="d-flex flex-column">
+          <span class="fw-bold">Palacio de las joyas</span>
+          <span>Lujo que te acompaña</span>
+        </div>
+      </a>
+
+      <!-- Botón hamburguesa -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="/">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/carrito">Catálogo</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/login">Iniciar Sesión</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contacto">Contacto</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="container mt-5">
+  <div class="row">
+
+    <!-- Productos disponibles -->
+    <div class="col-md-7">
+      <h2>Productos</h2>
+      <input type="text" id="searchInput" class="form-control mb-3" placeholder="Buscar productos..." onkeyup="filtrarProductos()" />
+      <div id="productsList" class="row g-3"></div>
+    </div>
+
+    <!-- Carrito y formulario de envío -->
+    <div class="col-md-5">
+      <h2>Tu Carrito</h2>
+      <ul id="carritoLista" class="list-group mb-3"></ul>
+
+      <h3>Datos de envío</h3>
+      <form id="formFinalizar" class="row g-3">
+        <div class="col-12">
+          <input type="text" name="nombre" class="form-control" placeholder="Nombre completo" required>
+        </div>
+        <div class="col-12">
+          <input type="text" name="direccion" class="form-control" placeholder="Dirección" required>
+        </div>
+        <div class="col-12">
+          <input type="tel" name="telefono" class="form-control" placeholder="Teléfono" required>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-success">Finalizar Pedido</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <small>© <span id="year"></span> Palacio de las joyas · Hecho con ♥ en Guatemala</small>
+
+    <div class="socials">
+      <a id="footerIg" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a id="footerWa" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const productsList = document.getElementById("productsList");
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+// Cargar productos desde la API
+let productos = [];
+
+// Cargar productos desde la API
+async function cargarProductos() {
+  const res = await fetch("/api/productos");
+  productos = await res.json();  // Guardamos los productos en la variable
+
+  mostrarProductos(productos);  // Llamamos a la función para mostrar los productos
+}
+
+// Mostrar productos en la pantalla
+function mostrarProductos(productos) {
+  productsList.innerHTML = "";  // Limpiar la lista
+
+  productos.forEach(p => {
+    const col = document.createElement("div");
+    col.className = "col-md-6";
+
+    col.innerHTML = `
+      <div class="card h-100">
+        <img src="${p.imagenes}" class="card-img-top" alt="${p.nombre}" style="height:200px; object-fit:cover;">
+        <div class="card-body">
+          <h5 class="card-title">${p.nombre}</h5>
+          <p class="card-text">Precio: $${p.precio}</p>
+          <p class="card-text">Stock: ${p.stock}</p>
+          <button class="btn btn-success" onclick="agregarAlCarrito('${p._id}', '${p.nombre}', ${p.precio})">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    `;
+    productsList.appendChild(col);
+  });
+}
+
+
+
+// Agregar producto al carrito
+function agregarAlCarrito(id, nombre, precio) {
+  const item = carrito.find(i => i.id === id);
+  if (item) item.cantidad++;
+  else carrito.push({ id, nombre, precio, cantidad: 1 });
+
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+  mostrarCarrito();
+}
+
+// Mostrar carrito
+function mostrarCarrito() {
+  const lista = document.getElementById("carritoLista");
+  lista.innerHTML = "";
+  let total = 0;
+
+  carrito.forEach(item => {
+    total += item.precio * item.cantidad;
+    const li = document.createElement("li");
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
+    li.innerHTML = `
+      ${item.nombre} x${item.cantidad} - $${(item.precio * item.cantidad).toFixed(2)}
+      <button class="btn btn-danger btn-sm" onclick="eliminarDelCarrito('${item.id}')">Eliminar</button>
+    `;
+    lista.appendChild(li);
+  });
+
+  if (carrito.length > 0) {
+    const totalLi = document.createElement("li");
+    totalLi.className = "list-group-item list-group-item-primary d-flex justify-content-between";
+    totalLi.innerHTML = `<strong>Total:</strong> <span>$${total.toFixed(2)}</span>`;
+    lista.appendChild(totalLi);
+  }
+}
+
+// Eliminar producto del carrito
+function eliminarDelCarrito(id) {
+  carrito = carrito.filter(item => item.id !== id);
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+  mostrarCarrito();
+}
+
+// Finalizar pedido
+document.getElementById("formFinalizar").onsubmit = async (e) => {
+  e.preventDefault();
+  if (carrito.length === 0) return alert("Tu carrito está vacío");
+
+  const form = e.target;
+  const total = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
+
+  const pedido = {
+    productos: carrito,
+    total: total,
+    estado: "pendiente",
+    envio: {
+      nombre: form.nombre.value,
+      direccion: form.direccion.value,
+      telefono: form.telefono.value
+    }
+  };
+
+  try {
+    const res = await fetch("/api/pedidos", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(pedido)
+    });
+
+    if (!res.ok) throw new Error("Error al generar el pedido");
+
+    alert("Pedido generado correctamente");
+    carrito = [];
+    localStorage.removeItem("carrito");
+    mostrarCarrito();
+    form.reset();
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+function filtrarProductos() {
+  const searchTerm = document.getElementById("searchInput").value.toLowerCase();  // Obtener el término de búsqueda
+
+  // Filtrar los productos que contengan el término de búsqueda en el nombre
+  const productosFiltrados = productos.filter(p =>
+    p.nombre.toLowerCase().includes(searchTerm)
+  );
+
+  mostrarProductos(productosFiltrados);  // Mostrar los productos filtrados
+}
+
+
+// Inicializar
+cargarProductos();
+mostrarCarrito();
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palacio de las joyas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header class="topbar mb-4">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="./assets/logoPalacio.jpg" alt="Palacio de las Joyas" width="50" class="me-2">
+        <div class="d-flex flex-column">
+          <span class="fw-bold">Palacio de las joyas</span>
+          <span>Lujo que te acompaña</span>
+        </div>
+      </a>
+
+      <!-- Botón hamburguesa -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="/">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/carrito">Catálogo</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/login">Iniciar Sesión</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contacto">Contacto</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <main id="content">
+    <!-- Home / Hero -->
+    <section id="homeSection" class="hero-section">
+      <div class="container hero">
+        <div class="hero-copy">
+          <h2>Contacto</h2>
+          <p>Nuestros numeros de telefono 3992-8778</p>
+          <p>Nuestras redes sociales</p>
+        <div class="cta-row">
+
+  <a id="igBtn" class="btn btn-pink" 
+     href="https://www.instagram.com/palaciodelasjoyas.gt"
+     target="_blank" rel="noopener">
+     <i class="fa-brands fa-instagram"></i> Instagram
+  </a>
+
+  <a id="waBtn" class="btn btn-pink"
+     href="https://wa.me/50239928778?text=Hola,%20vengo%20de%20la%20web%20de%20la%20joyer%C3%ADa"
+     target="_blank" rel="noopener">
+     <i class="fa-brands fa-whatsapp"></i> WhatsApp
+  </a>
+</div>
+
+        </div>
+        <div class="hero-art">
+          <img src="https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?q=80&w=1600&auto=format&fit=crop" alt="Joyas sobre fondo claro" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogoSection" class="catalogo-section hidden">
+      <div class="container">
+        <div class="catalogo-header">
+          <div class="filters">
+            <input id="searchInput" class="input" placeholder="Buscar (anillo, oro, plata…)" />
+            <select id="categorySelect" class="input">
+              <option value="todas">Todas las categorías</option>
+              <option value="Anillos">Anillos</option>
+              <option value="Collares">Collares</option>
+              <option value="Aretes">Aretes</option>
+              <option value="Pulseras">Pulseras</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button id="refreshBtn" class="btn btn-light">Actualizar</button>
+          </div>
+        </div>
+
+        <div id="catalogGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Sobre nosotros -->
+   <section id="sobreSection" class="sobre-section hidden">
+  <div class="container narrow">
+    <h3 class="title-center">Sobre nosotros</h3>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>Misión</h4>
+        <p>
+          Brindar joyería de <strong>alta calidad</strong> con diseño atemporal,
+          un servicio cercano y precios transparentes; combinando la
+          <strong>artesanía guatemalteca</strong> con procesos modernos para
+          que cada pieza acompañe momentos inolvidables.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h4>Visión</h4>
+        <p>
+          Ser la joyería de referencia en Guatemala por su
+          <strong>confianza, innovación y experiencia omnicanal</strong>:
+          tienda física y digital integradas, procesos sostenibles y
+          personalización de piezas para cada estilo.
+        </p>
+      </div>
+    </div>
+
+    <div class="gallery-4">
+      <figure class="g-item">
+        <img src="./assets/anillo-oso.jpg" alt="Anillo osito dorado con circonias" />
+        <figcaption>Anillo Osito</figcaption>
+      </figure>
+
+      <figure class="g-item">
+        <img src="./assets/anillo-rolex.jpg" alt="Anillo sello dorado con incrustaciones" />
+        <figcaption>Anillo Rolex</figcaption>
+      </figure>
+
+      <figure class="g-item">
+        <img src="./assets/collar-aves.jpg" alt="Collar dorado motivo de aves" />
+        <figcaption>Collar Aves</figcaption>
+      </figure>
+
+      <figure class="g-item">
+        <img src="./assets/collar-flor.jpg" alt="Collar dorado colgante de flor" />
+        <figcaption>Collar Flor</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Contacto -->
+   <section id="contactoSection" class="contacto-section hidden">
+  <div class="container contacto">
+
+    <div class="card">
+      <h4>Hablemos</h4>
+      <p>Escríbenos por WhatsApp para cotizaciones rápidas o pedidos especiales.</p>
+
+      <a id="waBtn" class="btn btn-primary"
+        href="https://wa.me/50239928778?text=Hola,%20vengo%20de%20la%20web%20de%20la%20joyer%C3%ADa,%20me%20interesa%20un%20producto"
+        target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+
+    <div class="card">
+      <h4>Visítanos en Instagram</h4>
+      <p>Explora fotos, novedades y estilos que combinan contigo.</p>
+
+      <a id="igBtn2" class="btn btn-light"
+        href="https://www.instagram.com/palaciodelasjoyas.gt"
+        target="_blank" rel="noopener">
+        <i class="fa-brands fa-instagram"></i> Instagram
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Drawer Carrito -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h4>Tu carrito</h4>
+        <button id="closeCart" class="icon-btn" aria-label="Cerrar">✖</button>
+      </div>
+      <div id="cartItems" class="drawer-content"></div>
+      <div class="drawer-footer">
+        <div class="totals">
+          <span>Total:</span>
+          <strong id="cartTotal">Q0.00</strong>
+        </div>
+        <a id="checkoutBtn" class="btn btn-primary" target="_blank" rel="noopener">Finalizar por WhatsApp</a>
+        <a id="payCardBtn" class="btn btn-gold" href="#">Pagar con tarjeta</a>
+      </div>
+    </div>
+    <div class="drawer-overlay"></div>
+  </aside>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <small>© <span id="year"></span> Palacio de las joyas · Hecho con ♥ en Guatemala</small>
+
+    <div class="socials">
+      <a id="footerIg" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a id="footerWa" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

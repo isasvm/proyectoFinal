@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palacio de las joyas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
+
+<!-- DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+
+</head>
+<body>
+<header class="topbar mb-4">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="./assets/logoPalacio.jpg" alt="Palacio de las Joyas" width="50" class="me-2">
+        <div class="d-flex flex-column">
+          <span class="fw-bold">Palacio de las joyas</span>
+          <small>Panel admin</small>
+        </div>
+      </a>
+
+      <!-- Botón hamburguesa -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="/paneladmin">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/usuarios">Usuarios</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/catalogo">Catálogo</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/pedidos">Pedidos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/pagos">Pagos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger" href="/logout">Salir</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+
+<div class="container mt-5">
+  <h1 class="mb-4">Pedidos</h1>
+
+  <!-- Lista de pedidos -->
+<!-- Lista de pedidos como una tabla -->
+<div class="card">
+  <div class="card-header">Lista de Pedidos</div>
+  <table id="pedidosTable" class="display" style="width:100%">
+    <thead>
+      <tr>
+        <th>Pedido ID</th>
+        <th>Envío</th>
+        <th>Productos</th>
+        <th>Total</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="listaPedidos"></tbody>
+  </table>
+</div>
+
+</div>
+
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <small>© <span id="year"></span> Palacio de las joyas · Hecho con ♥ en Guatemala</small>
+
+    <div class="socials">
+      <a id="footerIg" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a id="footerWa" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const apiUrl = "http://localhost:5000/api/pedidos";
+let table;
+
+// Cargar pedidos
+async function cargarPedidos() {
+  const res = await fetch(apiUrl);
+  const pedidos = await res.json();
+
+  // Transformar los datos para DataTables
+  const dataTableData = pedidos.map(p => {
+    const envio = p.envio || {};
+    const productosHTML = p.productos && p.productos.length > 0
+      ? `<ul>${p.productos.map(prod => `<li>${prod.nombre} x${prod.cantidad} - $${(prod.precio * prod.cantidad).toFixed(2)}</li>`).join('')}</ul>`
+      : "<p>No hay productos</p>";
+
+    const envioHTML = `
+      <p><strong>Nombre:</strong> ${envio.nombre || "-"}</p>
+      <p><strong>Dirección:</strong> ${envio.direccion || "-"}</p>
+      <p><strong>Teléfono:</strong> ${envio.telefono || "-"}</p>
+    `;
+
+    return {
+      pedidoId: p._id,
+      envio: envioHTML,
+      productos: productosHTML,
+      total: `$${p.total.toFixed(2)}`,
+      estado: p.estado,
+      acciones: `
+        <button class="btn btn-danger btn-sm" onclick="eliminarPedido('${p._id}')">Eliminar</button>
+        ${p.estado === "pendiente" ? `<button class="btn btn-success btn-sm mx-1" onclick="finalizarPedido('${p._id}')">Finalizar Pedido</button>` : ''}
+      `
+    };
+  });
+
+  // Inicializar o actualizar DataTable
+  if (!table) {
+    // Primera vez: inicializamos
+    table = $('#pedidosTable').DataTable({
+      data: dataTableData,
+      columns: [
+        { data: 'pedidoId' },
+        { data: 'envio' },
+        { data: 'productos' },
+        { data: 'total' },
+        { data: 'estado' },
+        { data: 'acciones' }
+      ],
+      language: {
+        url: "https://cdn.datatables.net/plug-ins/1.12.1/i18n/es_es.json"
+      },
+      columnDefs: [
+        { targets: [1, 2, 5], orderable: false } // Evita ordenar columnas con HTML
+      ]
+    });
+  } else {
+    // Actualizar tabla existente
+    table.clear().rows.add(dataTableData).draw();
+  }
+}
+
+// Eliminar pedido
+async function eliminarPedido(id) {
+  await fetch(`${apiUrl}/${id}`, { method: "DELETE" });
+  cargarPedidos();
+}
+
+// Finalizar pedido y crear pago
+async function finalizarPedido(id) {
+  try {
+    // Actualizar estado del pedido
+    const resPedido = await fetch(`${apiUrl}/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ estado: "finalizado" })
+    });
+
+    if (!resPedido.ok) throw new Error("Error al actualizar el pedido");
+
+    // Obtener pedido actualizado
+    const pedido = await resPedido.json();
+
+    // Crear pago asociado
+    const pago = {
+      pedidoId: pedido._id,
+      monto: pedido.total,
+      metodo: "efectivo",
+      estado: "pendiente"
+    };
+
+    const resPago = await fetch("http://localhost:5000/api/pagos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(pago)
+    });
+
+    if (!resPago.ok) {
+      const error = await resPago.json();
+      throw new Error(error.error || "Error al crear el pago");
+    }
+
+    alert("Pedido finalizado y pago creado!");
+    cargarPedidos();
+  } catch (err) {
+    alert(err.message);
+    console.error(err);
+  }
+}
+
+// Inicializar
+cargarPedidos();
+
+</script>
+
+</body>
+</html>
